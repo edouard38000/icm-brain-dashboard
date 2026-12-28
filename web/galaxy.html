@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes: galaxy</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/galaxy.css">
+<body>
+<canvas id="brain" aria-label="A galaxy with one star per note"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="globe" aria-hidden="true"><b id="g-name"></b><span id="g-count"></span></div>
+<div id="tip" hidden><b></b><span></span><p hidden></p></div>
+
+<aside id="panel">
+  <h1><a href="/">Table</a> <a href="/brain">Brain</a> <b>Galaxy</b></h1>
+  <p id="span" role="group" aria-label="Days that count"><button type="button" data-span="0">7 days</button><button type="button" data-span="1">30 days</button><button type="button" data-span="2">90 days</button></p>
+  <section>
+    <h2>Fix first <em>sessions</em></h2>
+    <ol id="fix" class="rows"></ol>
+  </section>
+  <section>
+    <h2>Activity <em id="n-fortnight"></em></h2>
+    <svg id="activity" viewBox="0 0 230 44" aria-hidden="true"><polyline fill="none"/><circle r="3"/></svg>
+    <small>14 days · by last edit</small>
+  </section>
+  <section>
+    <h2>All notes</h2>
+    <dl>
+      <div><dt>Notes</dt><dd id="n-notes">–</dd></div>
+      <div><dt>Links</dt><dd id="n-links">–</dd></div>
+      <div><dt>Not linked</dt><dd id="n-alone">–</dd></div>
+      <div><dt>Used</dt><dd id="n-used">–</dd></div>
+      <div><dt>Not used</dt><dd id="n-unused">–</dd></div>
+      <div><dt>Needs care</dt><dd id="n-care">–</dd></div>
+    </dl>
+  </section>
+  <p id="trouble" role="status"></p>
+</aside>
+
+<form id="search" role="search">
+  <input id="query" type="text" placeholder="Search notes  /" aria-label="Search notes"
+    autocomplete="off" spellcheck="false" aria-controls="hits">
+  <ul id="hits" hidden></ul>
+</form>
+
+<nav id="bar">
+  <span id="live"><i></i> Live <time id="clock"></time></span>
+  <button type="button" data-flip="rings">Rings</button>
+  <button type="button" data-flip="names">Names</button>
+  <button type="button" id="b-view">View</button>
+  <button type="button" id="b-tour">Tour</button>
+  <button type="button" data-flip="settings">Settings</button>
+</nav>
+<aside id="settings" aria-label="Settings">
+  <h2>Settings</h2>
+  <h3>Map</h3>
+  <fieldset data-pick="order"><legend>Group by</legend></fieldset>
+  <button type="button" class="row" data-flip="rings">Ring names</button>
+  <button type="button" class="row" data-flip="names">Names of notes</button>
+  <button type="button" class="row" data-flip="keys">Key hints</button>
+  <h3>Motion</h3>
+  <button type="button" class="row" data-flip="turning">Turn slowly</button>
+  <fieldset data-pick="idle"><legend>Tour when idle</legend></fieldset>
+  <h3>Sky</h3>
+  <button type="button" class="row" data-flip="clouds">Clouds</button>
+  <fieldset data-pick="quality"><legend>Quality</legend></fieldset>
+</aside>
+
+<footer id="keys">
+  <p>Every note a node. Every link a line.</p>
+  <p><b>Drag</b> orbit <b>Wheel</b> zoom <b>Click</b> read <b>/</b> query <b>O</b> view <b>A</b> tour
+    <button type="button" data-flip="keys">hide</button></p>
+</footer>
+
+<section id="reader" hidden aria-label="Page">
+  <header>
+    <p id="r-group"></p>
+    <h1 id="r-title"></h1>
+    <p id="r-path"></p>
+    <button id="r-open" type="button">Open in its app</button>
+    <button id="r-close" type="button">Close</button>
+  </header>
+  <ul id="r-care"></ul>
+  <details open><summary id="r-uses"></summary><ol id="r-visits"></ol></details>
+  <details><summary id="r-count"></summary><ul id="r-links"></ul></details>
+  <article id="r-body"></article>
+</section>
+<script type="module" src="/galaxy.js"></script>
+</body>
+</html>

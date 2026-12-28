@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes: brain</title>
+<link rel="stylesheet" href="/style.css">
+<body>
+<canvas id="brain" aria-label="A brain of dots with one square per note"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" hidden><b></b><span></span></div>
+
+<aside id="panel">
+  <h1><a href="/">Table</a> <b>Brain</b> <a href="/galaxy">Galaxy</a></h1>
+  <p id="span" role="group" aria-label="Days that count"><button type="button" data-span="0">7 days</button><button type="button" data-span="1">30 days</button><button type="button" data-span="2">90 days</button></p>
+  <dl>
+    <div><dt>Notes</dt><dd id="n-notes">–</dd></div>
+    <div><dt>Used</dt><dd id="n-used">–</dd></div>
+    <div><dt>Not used</dt><dd id="n-unused">–</dd></div>
+  </dl>
+  <h2>Most used, by sessions</h2>
+  <ol id="most" class="rows"></ol>
+  <h2>Fix first</h2>
+  <ol id="fix" class="rows"></ol>
+  <p id="trouble" role="status"></p>
+</aside>
+
+<form id="search" role="search">
+  <input id="query" type="text" placeholder="Search notes" aria-label="Search notes"
+    autocomplete="off" spellcheck="false" aria-controls="hits">
+  <ul id="hits" hidden></ul>
+</form>
+
+<p id="keys">Drag: rotate <span>Wheel: zoom</span> <span>Click: open</span></p>
+
+<section id="reader" hidden aria-label="Page">
+  <header>
+    <p id="r-group"></p>
+    <h1 id="r-title"></h1>
+    <p id="r-path"></p>
+    <button id="r-open" type="button">Open in its app</button>
+    <button id="r-close" type="button">Close</button>
+  </header>
+  <ul id="r-care"></ul>
+  <details open><summary id="r-uses"></summary><ol id="r-visits"></ol></details>
+  <details><summary id="r-count"></summary><ul id="r-links"></ul></details>
+  <article id="r-body"></article>
+</section>
+<script type="module" src="/brain.js"></script>
+</body>
+</html>

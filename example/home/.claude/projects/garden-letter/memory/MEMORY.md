@@ -1,0 +1,2 @@
+- [Short sentences](short-sentences.md): under twenty words, asked for twice
+- [Friday deadline](friday-deadline.md): the final text is due on Friday at noon

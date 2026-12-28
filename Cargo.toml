@@ -1,0 +1,24 @@
+[package]
+name = "icm-brain-dashboard"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "See your folders of notes for Claude Code as a brain, a galaxy and a table, with what your sessions really read"
+license = "MIT"
+publish = false
+
+[dependencies]
+memchr = "2"
+percent-encoding = "2.3"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+walkdir = "2"
+
+[dev-dependencies]
+ephyra = "=0.0.1"
+tempfile = "3"
+
+[profile.release]
+strip = true
